@@ -33,6 +33,7 @@ weight1.style.width = `${Math.max(w_1*10,1)}px`;
 weight1.style.height = `${Math.max(w_1*10,1)}px`;
 weight2.style.width = `${Math.max(w_1*10,1)}px`;
 weight2.style.height = `${Math.max(w_1*10,1)}px`;
+box_pos();
 w_1_element.addEventListener("input",() =>{
     // console.log(parseFloat(w_1_element.value) !== NaN && parseFloat(w_1_element.value) !== 0 && NaN && parseFloat(w_1_element.value)>0);
     if (!Number.isNaN(parseFloat(w_1_element.value)) && parseFloat(w_1_element.value)>0)  {
