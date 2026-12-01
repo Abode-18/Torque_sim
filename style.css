@@ -86,3 +86,26 @@ p{
     color: crimson;
     font-weight: bold;
 }
+
+/* Distance rulers are attached to the lever so they rotate with it. */
+.ruler-segment {
+    position: absolute;
+    top: -18px;
+    height: 8px;
+    pointer-events: none;
+    background: repeating-linear-gradient(to right, #555 0, #555 1px, transparent 1px, transparent 10px);
+    border-top: 1px solid #555;
+    border-bottom: 1px solid #555;
+    box-sizing: border-box;
+}
+.ruler-left { right: calc(50% + 6px); }
+.ruler-right { left: calc(50% + 6px); }
+.ruler-distance {
+    position: absolute;
+    top: -43px;
+    transform: translateX(-50%);
+    color: #222;
+    font: 12px Arial, sans-serif;
+    white-space: nowrap;
+    pointer-events: none;
+}
