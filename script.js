@@ -231,5 +231,6 @@ function BoxScale(box,w){
         box.style.height = `${w*10}px`
     }
     console.log("box_width", weight2.style.width)
+    box_pos();
 }
 requestAnimationFrame(animate);
