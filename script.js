@@ -11,6 +11,10 @@ let last_time = null;
 const lever = document.getElementById("lever")
 const weight1 = document.getElementById("weight1");
 const weight2 = document.getElementById("weight2");
+const rulerLeft = document.getElementById("ruler-left");
+const rulerRight = document.getElementById("ruler-right");
+const distanceLeft = document.getElementById("distance-left");
+const distanceRight = document.getElementById("distance-right");
 const error = document.getElementById("error");
 error.style.display = "none"
 const error_txt = document.getElementById("error-text");
@@ -29,6 +33,7 @@ weight1.style.width = `${Math.max(w_1*10,1)}px`;
 weight1.style.height = `${Math.max(w_1*10,1)}px`;
 weight2.style.width = `${Math.max(w_1*10,1)}px`;
 weight2.style.height = `${Math.max(w_1*10,1)}px`;
+box_pos();
 w_1_element.addEventListener("input",() =>{
     // console.log(parseFloat(w_1_element.value) !== NaN && parseFloat(w_1_element.value) !== 0 && NaN && parseFloat(w_1_element.value)>0);
     if (!Number.isNaN(parseFloat(w_1_element.value)) && parseFloat(w_1_element.value)>0)  {
@@ -97,21 +102,44 @@ function mousePos(event) {
     return event.clientX;
 }
 
-function moving_box(event) {
-    // console.log(isDown1)
-    if (isDown1){
-        event.preventDefault()
-        pos1 = PixeltoCm(event);
-        weight1.style.left = `calc(50% + ${pos1/2.54 * 96}px)`;
-        // console.log(pos1);
-    }else if(isDown2){
-        event.preventDefault()
-        pos2 = PixeltoCm(event);
-        weight2.style.left = `calc(50% + ${pos2/2.54 * 96}px)`;
-        // console.log(pos1);
-    }
-    console.log(w_1,w_2)
+function box_pos() {
+    const pxPerCm = 96 / 2.54;
+    const centerGap = 6;
+    const leftWidth = weight2.getBoundingClientRect().width;
+    const rightWidth = weight1.getBoundingClientRect().width;
+    const leftHalfCm = leftWidth / 2 / pxPerCm;
+    const rightHalfCm = rightWidth / 2 / pxPerCm;
+
+    // Keep each box on its original side and clear of the centre marker.
+    pos1 = Math.max(pos1, rightHalfCm + centerGap / pxPerCm);
+    pos2 = Math.min(pos2, -(leftHalfCm + centerGap / pxPerCm));
+
+    weight1.style.left = `calc(50% + ${pos1 * pxPerCm}px)`;
+    weight2.style.left = `calc(50% + ${pos2 * pxPerCm}px)`;
+
+    const rightDistancePx = Math.max(0, pos1 * pxPerCm - centerGap);
+    const leftDistancePx = Math.max(0, Math.abs(pos2) * pxPerCm - centerGap);
+    rulerRight.style.width = `${rightDistancePx}px`;
+    rulerLeft.style.width = `${leftDistancePx}px`;
+
+    distanceRight.style.left = `calc(50% + ${centerGap + rightDistancePx / 2}px)`;
+    distanceLeft.style.left = `calc(50% - ${centerGap + leftDistancePx / 2}px)`;
+    distanceRight.textContent = `${(rightDistancePx / pxPerCm).toFixed(1)} cm`;
+    distanceLeft.textContent = `${(leftDistancePx / pxPerCm).toFixed(1)} cm`;
 }
+
+function moving_box(event) {
+    if (isDown1) {
+        event.preventDefault();
+        pos1 = PixeltoCm(event);
+        box_pos();
+    } else if (isDown2) {
+        event.preventDefault();
+        pos2 = PixeltoCm(event);
+        box_pos();
+    }
+}
+
 let isDown1,isDown2;
 weight1.addEventListener("pointerdown",function(event){
     if (event.target.closest(".wieght-input")) return;
@@ -203,5 +231,6 @@ function BoxScale(box,w){
         box.style.height = `${w*10}px`
     }
     console.log("box_width", weight2.style.width)
+    box_pos();
 }
 requestAnimationFrame(animate);
