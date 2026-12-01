@@ -117,8 +117,8 @@ function box_pos() {
     weight1.style.left = `calc(50% + ${pos1 * pxPerCm}px)`;
     weight2.style.left = `calc(50% + ${pos2 * pxPerCm}px)`;
 
-    const rightDistancePx = Math.max(0, pos1 * pxPerCm - rightWidth / 2 - centerGap);
-    const leftDistancePx = Math.max(0, Math.abs(pos2) * pxPerCm - leftWidth / 2 - centerGap);
+    const rightDistancePx = Math.max(0, pos1 * pxPerCm - centerGap);
+    const leftDistancePx = Math.max(0, Math.abs(pos2) * pxPerCm - centerGap);
     rulerRight.style.width = `${rightDistancePx}px`;
     rulerLeft.style.width = `${leftDistancePx}px`;
 
